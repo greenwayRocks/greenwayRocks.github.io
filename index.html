@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish Adhikari — Penetration Tester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d1117;
+    --bg2:       #161b22;
+    --bg3:       #21262d;
+    --border:    #30363d;
+    --text:      #e6edf3;
+    --muted:     #7d8590;
+    --accent:    #9fef00;
+    --accent-dim:#4d7200;
+    --red:       #ff6e6e;
+    --blue:      #58a6ff;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-family: var(--mono);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero-name .cursor {
+    display: inline-block;
+    width: 3px; height: 0.9em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .hero-role .typing {
+    color: var(--accent);
+    border-right: 2px solid var(--accent);
+    animation: blink 0.8s step-end infinite;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: #b8ff1a; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-category {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.7rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: var(--bg3);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ── TIMELINE / EXPERIENCE ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 120px 1px 1fr;
+    gap: 0 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 0.15rem;
+    line-height: 1.4;
+  }
+  .tl-line {
+    position: relative;
+    background: var(--border);
+  }
+  .tl-line::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+  .tl-content { padding-top: 0; }
+  .tl-role {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .tl-org {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+    font-family: var(--mono);
+  }
+  .tl-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .tl-desc li { margin-left: 1rem; margin-bottom: 0.3rem; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .project-name {
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .project-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+
+  /* ── TERMINAL BLOCK ── */
+  .terminal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 0.6rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t-red   { background: #ff5f57; }
+  .t-yel   { background: #febc2e; }
+  .t-grn   { background: #28c840; }
+  .terminal-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+  }
+  .terminal-body {
+    padding: 1.2rem 1.4rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+  .t-prompt { color: var(--accent); }
+  .t-cmd    { color: var(--text); }
+  .t-out    { color: var(--muted); }
+  .t-err    { color: var(--red); }
+  .t-hi     { color: var(--blue); }
+
+  /* ── CONTACT ── */
+  #contact { padding-bottom: 6rem; }
+  .contact-links {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── HTBRANK BADGE ── */
+  .htb-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .htb-badge .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  @media (max-width: 600px) {
+    .tl-item { grid-template-columns: 80px 1px 1fr; gap: 0 1rem; }
+    .tl-date { font-size: 0.68rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">satish<span>@pentest:~$</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">// penetration tester · nepal</p>
+  <h1 class="hero-name">Satish Adhikari<span class="cursor"></span></h1>
+  <p class="hero-role">
+    <span id="typing-text" class="typing"></span>
+  </p>
+  <p class="hero-desc">
+    Penetration tester with hands-on experience in <strong>Active Directory exploitation</strong>,
+    <strong>Windows &amp; Linux privilege escalation</strong>, and full network attack chains.
+    Working through the HTB CPTS path and Dante Pro Lab.
+    B.E. Computer Engineering · Kathford International College.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#contact">Get in touch</a>
+    <a class="btn btn-ghost" href="https://github.com/greenwayRocks" target="_blank">GitHub ↗</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/satish-adhikari-364421280" target="_blank">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="https://app.hackthebox.com/users/slingshot71" target="_blank">HTB Profile ↗</a>
+  </div>
+  <div class="htb-badge">
+    <span class="dot"></span>
+    HTB CPTS — In Progress &nbsp;·&nbsp; Dante Pro Lab 66.67%
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">CPTS</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">66%</div>
+      <div class="stat-label">Dante Pro Lab</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">AD</div>
+      <div class="stat-label">Core Focus</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">SOC</div>
+      <div class="stat-label">Vairav Tech Intern</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">// 01 · about</p>
+  <h2 class="section-title">Who I am</h2>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot t-red"></div>
+      <div class="t-dot t-yel"></div>
+      <div class="t-dot t-grn"></div>
+      <span class="terminal-title">whoami.sh</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">┌──(satish㉿kali)-[~]</span></div>
+      <div><span class="t-prompt">└─$</span> <span class="t-cmd">cat about.txt</span></div>
+      <br>
+      <div class="t-out">Name     : Satish Adhikari</div>
+      <div class="t-out">Location : Kathmandu, Nepal</div>
+      <div class="t-out">Role     : Penetration Tester</div>
+      <div class="t-out">Degree   : B.E. Computer Engineering (Kathford, 2019–2024)</div>
+      <div class="t-out">Focus    : Active Directory · Web App · Network Exploitation</div>
+      <div class="t-out">Current  : HTB CPTS + Dante Pro Lab</div>
+      <br>
+      <div><span class="t-prompt">└─$</span> <span class="t-cmd">cat interests.txt</span></div>
+      <br>
+      <div class="t-out">- Red team operations and adversary simulation</div>
+      <div class="t-out">- Active Directory attack chains (Kerberoasting → DA)</div>
+      <div class="t-out">- AV/EDR evasion techniques</div>
+      <div class="t-out">- Pentest reporting with SysReptor</div>
+      <div class="t-out">- IppSec methodology &amp; documentation</div>
+      <br>
+      <div><span class="t-prompt">└─$</span> <span class="t-cmd">echo $NEXT_GOAL</span></div>
+      <div class="t-hi">Pass HTB CPTS → Zephyr Pro Lab → Offensive Security roles</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// 02 · skills</p>
+  <h2 class="section-title">Technical toolkit</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-category">Active Directory</div>
+      <div class="skill-tags">
+        <span class="tag">Kerberoasting</span>
+        <span class="tag">ASREPRoast</span>
+        <span class="tag">Pass-the-Hash</span>
+        <span class="tag">Pass-the-Ticket</span>
+        <span class="tag">NoPac</span>
+        <span class="tag">DCSync</span>
+        <span class="tag">BloodHound</span>
+        <span class="tag">Certipy</span>
+        <span class="tag">GPO Abuse</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Privilege Escalation</div>
+      <div class="skill-tags">
+        <span class="tag">UAC Bypass</span>
+        <span class="tag">DLL Hijacking</span>
+        <span class="tag">fodhelper</span>
+        <span class="tag">UACME</span>
+        <span class="tag">PrintNightmare</span>
+        <span class="tag">PetitPotam</span>
+        <span class="tag">Sudo Abuse</span>
+        <span class="tag">SUID</span>
+        <span class="tag">LXD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Web Application</div>
+      <div class="skill-tags">
+        <span class="tag">SQLi</span>
+        <span class="tag">XSS</span>
+        <span class="tag">LFI</span>
+        <span class="tag">File Upload</span>
+        <span class="tag">WordPress</span>
+        <span class="tag">Drupal</span>
+        <span class="tag">Burp Suite</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Network & Pivoting</div>
+      <div class="skill-tags">
+        <span class="tag">Chisel</span>
+        <span class="tag">SOCKS Proxy</span>
+        <span class="tag">SocksOverRDP</span>
+        <span class="tag">SSH Tunneling</span>
+        <span class="tag">Responder</span>
+        <span class="tag">NTLMRelay</span>
+        <span class="tag">Nmap</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Impacket</span>
+        <span class="tag">CrackMapExec</span>
+        <span class="tag">Evil-WinRM</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">Nessus</span>
+        <span class="tag">mssqlclient</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Languages & OS</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Windows</span>
+        <span class="tag">Kali</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">// 03 · experience</p>
+  <h2 class="section-title">Where I've worked & trained</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">2024 –<br>Present</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <div class="tl-role">Penetration Tester (Self-Directed)</div>
+        <div class="tl-org">HackTheBox Academy · Pro Labs</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Completing CPTS — one of the most rigorous practical pentesting certifications available</li>
+            <li>66.67% through Dante Pro Lab — enterprise-simulated multi-host environment</li>
+            <li>Full AD attack chains: enumeration → lateral movement → Domain Admin</li>
+            <li>Documenting methodology and reporting with SysReptor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2023</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <div class="tl-role">SOC Analyst Intern</div>
+        <div class="tl-org">Vairav Technologies · Kathmandu</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Monitored network traffic and security events in a defensible network architecture</li>
+            <li>Analyzed alerts and escalated potential incidents per SOC playbooks</li>
+            <li>Hands-on with SIEM tooling and blue team detection workflows</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">2019 –<br>2024</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <div class="tl-role">B.E. Computer Engineering</div>
+        <div class="tl-org">Kathford International College · Kathmandu</div>
+        <div class="tl-desc">
+          Bachelor's degree with focus on systems, networking, and security fundamentals.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// 04 · projects</p>
+  <h2 class="section-title">GitHub repos</h2>
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://github.com/greenwayRocks/pentest-methodology" target="_blank">
+      <div class="project-icon">📋</div>
+      <div class="project-name">pentest-methodology</div>
+      <div class="project-desc">Structured attack methodology built through CPTS — recon, AD, privesc, pivoting, reporting.</div>
+      <div class="project-tags">
+        <span class="tag">methodology</span>
+        <span class="tag">cpts</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/greenwayRocks/active-directory-attacks" target="_blank">
+      <div class="project-icon">🏰</div>
+      <div class="project-name">active-directory-attacks</div>
+      <div class="project-desc">Tool-annotated reference for AD attack techniques with real gotchas from lab work.</div>
+      <div class="project-tags">
+        <span class="tag">active-directory</span>
+        <span class="tag">kerberos</span>
+        <span class="tag">impacket</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/greenwayRocks/privesc-reference" target="_blank">
+      <div class="project-icon">⬆️</div>
+      <div class="project-name">privesc-reference</div>
+      <div class="project-desc">Windows & Linux privilege escalation cheatsheet — UAC bypasses, DLL hijacking, sudo abuse.</div>
+      <div class="project-tags">
+        <span class="tag">privesc</span>
+        <span class="tag">windows</span>
+        <span class="tag">linux</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/greenwayRocks/mssql-pentesting" target="_blank">
+      <div class="project-icon">🗄️</div>
+      <div class="project-name">mssql-pentesting</div>
+      <div class="project-desc">Focused MSSQL attack reference — xp_cmdshell, linked servers, NTLM hash capture.</div>
+      <div class="project-tags">
+        <span class="tag">mssql</span>
+        <span class="tag">rce</span>
+        <span class="tag">database</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/greenwayRocks/ctf-writeups" target="_blank">
+      <div class="project-icon">📝</div>
+      <div class="project-name">ctf-writeups</div>
+      <div class="project-desc">HTB machine walkthroughs — documented enumeration, foothold, and privilege escalation paths.</div>
+      <div class="project-tags">
+        <span class="tag">ctf</span>
+        <span class="tag">hackthebox</span>
+        <span class="tag">writeups</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/greenwayRocks/security-tools-reference" target="_blank">
+      <div class="project-icon">🔧</div>
+      <div class="project-name">security-tools-reference</div>
+      <div class="project-desc">Curated command reference for tools I actually use — Nmap, BloodHound, CrackMapExec, Chisel.</div>
+      <div class="project-tags">
+        <span class="tag">tools</span>
+        <span class="tag">cheatsheet</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// 05 · contact</p>
+  <h2 class="section-title">Get in touch</h2>
+  <p style="color:var(--muted); max-width:480px; margin-bottom:1.5rem;">
+    Open to penetration testing, red team, or security analyst roles — on-site, hybrid, or remote.
+    Reach out on LinkedIn or check my work on GitHub and HTB.
+  </p>
+  <div class="contact-links">
+    <a class="btn btn-primary" href="https://linkedin.com/in/satish-adhikari-364421280" target="_blank">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/greenwayRocks" target="_blank">GitHub ↗</a>
+    <a class="btn btn-ghost" href="https://app.hackthebox.com/users/slingshot71" target="_blank">HTB Profile ↗</a>
+  </div>
+</section>
+
+<footer>
+  Built by <a href="#">Satish Adhikari</a> · Penetration Tester · Kathmandu, Nepal
+</footer>
+
+<script>
+// Typing animation for hero role
+const phrases = [
+  'Active Directory Exploitation',
+  'Windows Privilege Escalation',
+  'Linux Privilege Escalation',
+  'Web Application Testing',
+  'Network Pivoting & Tunneling',
+  'MSSQL xp_cmdshell → RCE',
+  'Kerberoasting & Pass-the-Hash',
+  'Penetration Testing',
+];
+let pi = 0, ci = 0, deleting = false;
+const el = document.getElementById('typing-text');
+
+function type() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    el.textContent = phrase.slice(0, ++ci);
+    if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = phrase.slice(0, --ci);
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 40 : 70);
+}
+type();
+</script>
+
+</body>
+</html>
